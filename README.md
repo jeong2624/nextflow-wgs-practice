@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="nf-pipeline WGS: from FASTQ to VCF with Nextflow" width="100%">
+  <img src="assets/banner.svg" alt="nextflow-wgs-practice: from FASTQ to VCF with Nextflow" width="100%">
 </p>
 
 <p align="center">
@@ -25,6 +25,19 @@
 A DNA sequencing analysis pipeline covering the whole process from raw data quality control to variant calling.
 
 A personal project to learn Nextflow, built by studying the official training material, nf-core/sarek and a GATK tutorial. It will be continuously updated as I keep learning and exploring Nextflow.
+
+## 🔄 From Python to Nextflow
+
+This project is the next step after [python-wgs-practice](https://github.com/jeong2624/python-wgs-practice): I rebuilt its germline workflow in Nextflow.
+
+| | Python version | Nextflow version |
+|---|---|---|
+| Workflow control | Classes and `subprocess` | DSL2 processes and channels |
+| Read QC / trimming | FastQC, sickle | fastp |
+| Alignment | BWA-MEM2 | BWA-MEM |
+| Duplicate marking | SAMtools | Picard |
+| Variant filtering | – | GATK hard filtering |
+| Somatic calling, annotation | Included | Not yet |
 
 ## 🧬 Workflow
 
@@ -66,8 +79,8 @@ The following commands must be available on your `PATH`:
 ### Run
 
 ```bash
-git clone https://github.com/jeong2624/nf-pipeline_WGS.git
-cd nf-pipeline_WGS
+git clone https://github.com/jeong2624/nextflow-wgs-practice.git
+cd nextflow-wgs-practice
 
 nextflow run main.nf --input sample_info.csv
 ```
@@ -129,7 +142,7 @@ A variant is flagged when it matches any condition.
 ## 📁 Project structure
 
 ```text
-nf-pipeline_WGS/
+nextflow-wgs-practice/
 ├── main.nf                  # pipeline definition
 ├── sample_info.csv          # example sample sheet
 ├── workflow_parameter.json  # parameter descriptions
